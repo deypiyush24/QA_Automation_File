@@ -1,0 +1,45 @@
+.checkout-page {
+  max-width: 700px;
+  margin: 0 auto;
+  margin-top: 2rem;
+}
+
+.checkout-steps {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  background: var(--surface-color);
+  backdrop-filter: blur(8px);
+  border-radius: var(--radius-lg);
+  padding: 0 1rem;
+  border: 1px solid var(--border-color);
+}
+
+.step {
+  flex: 1;
+  text-align: center;
+  padding: 1.5rem 1rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+  transition: var(--transition);
+}
+
+.step.active {
+  border-bottom-color: var(--primary);
+  color: white;
+}
+
+.checkout-content {
+  padding: 3rem;
+}
+
+.checkout-content h2 {
+  margin-bottom: 1.5rem;
+  color: white;
+}
+
+.form-group.row {
+  display: flex;
+  gap: 1.5rem;
+}

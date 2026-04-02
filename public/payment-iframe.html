@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: -apple-system, sans-serif; background: transparent; color: #fff; margin: 0; padding: 1rem; }
+    label { display: block; margin-bottom: 0.5rem; font-size: 0.9rem; color: #cbd5e1; }
+    input { display: block; width: 100%; box-sizing: border-box; padding: 0.75rem; margin-bottom: 1.5rem; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 6px; font-size: 1rem; }
+    input:focus { outline: none; border-color: #4F46E5; }
+    .row { display: flex; gap: 1rem; }
+    button { width: 100%; padding: 1rem; background: #10B981; color: white; border: none; border-radius: 6px; font-weight: bold; font-size: 1rem; cursor: pointer; transition: background 0.2s; }
+    button:hover { background: #059669; }
+  </style>
+</head>
+<body>
+  <form id="payment-form">
+    <label for="cc-number">Card Number</label>
+    <input type="text" id="cc-number" placeholder="4242 4242 4242 4242" required />
+    <div class="row">
+      <div style="flex:1">
+        <label for="cc-exp">Expiry</label>
+        <input type="text" id="cc-exp" placeholder="12/26" required />
+      </div>
+      <div style="flex:1">
+        <label for="cc-cvc">CVC</label>
+        <input type="password" id="cc-cvc" placeholder="123" required />
+      </div>
+    </div>
+    <button type="submit" id="submit-payment-btn">Authorize Payment</button>
+  </form>
+  <script>
+    document.getElementById('payment-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Send message to parent window (React component)
+      window.parent.postMessage({ type: 'PAYMENT_SUCCESS' }, '*');
+    });
+  </script>
+</body>
+</html>
